@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PROMIS Health Snapshot (Adaptive Short Form)</title>
+<link rel="stylesheet" href="styles/styles.css"/>
+</head>
+<body>
+<header class="site-header"><img src="assets/logo.png" alt="Ascension Seton"/></header>
+<main id="app">
+  <section id="survey-screen" class="card">
+    <h1 class="title">PROMIS Health Snapshot (Adaptive Short Form)</h1>
+    <div class="subtitle">Texas Spine and Scoliosis, Austin TX</div>
+    <div class="progress-wrap"><div class="progress-circle" id="progress">0%</div></div>
+    <div id="qcard" class="qcard">
+      <h2 id="qtext"></h2>
+      <form id="answers" class="answers" autocomplete="off"></form>
+    </div>
+  </section>
+
+  <section id="results-screen" class="card hidden">
+    <h1 class="title">PROMIS Assessment Results</h1>
+    <div class="subtitle">Texas Spine and Scoliosis, Austin TX</div>
+    <div style="font-size:13px;color:#666;margin-bottom:10px">Completed on <span id="completedOn"></span> — Session ID: <span id="sessionId"></span></div>
+
+    <div class="table-wrap">
+      <table class="scores">
+        <thead><tr><th>Domain</th><th>T-score</th><th>Category</th><th>Interpretation</th></tr></thead>
+        <tbody id="scoreRows"></tbody>
+      </table>
+    </div>
+
+    <div class="chart-wrap">
+      <h3>T-scores</h3>
+      <div id="bars"></div>
+      <div class="caption">Shaded band = Near‑average zone (47–53). Red dashed line: 50; short dashes: 40/60.</div>
+    </div>
+
+    <div class="chart-wrap">
+      <h3>Trends over time</h3>
+      <div class="legend" id="trendLegend"></div>
+      <div style="display:flex; gap:8px; align-items:center; margin:6px 0 10px;">
+        <button id="modeAbsolute" class="btn btn-small" aria-pressed="true">T-score</button>
+        <button id="modeDelta" class="btn btn-small" aria-pressed="false">Change from baseline (ΔT)</button>
+        <span class="caption" style="margin-left:auto">In ΔT mode: shaded band = ±3 (MCID); 0 line = no change.</span>
+      </div>
+      <div id="trend"></div>
+      <div id="trendSynopsis" class="caption" style="margin-top:8px"></div>
+    </div>
+
+    <div class="actions">
+      <button id="savePdfBtn" class="btn">Save as PDF</button>
+      <button id="submitBtn" class="btn">Submit & Finish</button>
+      <button id="printBtn" class="btn">Print</button>
+      <button id="emailBtn" class="btn">Email Results</button>
+    </div>
+    <p class="thanks">Thank you for taking the survey</p>
+  </section>
+</main>
+<div id="tip" class="tooltip"></div>
+<script src="scripts/app.js"></script>
+</body>
+</html>

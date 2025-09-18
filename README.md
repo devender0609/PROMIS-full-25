@@ -1,0 +1,1 @@
+Run via local server or open index.single.html for offline use. See scripts/recalibrate.py.
